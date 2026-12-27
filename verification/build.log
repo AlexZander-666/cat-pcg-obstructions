@@ -1,0 +1,153 @@
+2026-12-27T10:57:19.625+00:00 CPU [0]
+2026-12-27T10:57:19.626+00:00 host Linux aarch64 6.17.0-1008-nvidia 3.12.3
+2026-12-27T10:57:19.627+00:00 source 3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71 lean-toolchain
+2026-12-27T10:57:19.628+00:00 source ff953ccc9f58693869d9e33438ae00d5df2632ffb17e5155a4d99a2844557d69 lakefile.toml
+2026-12-27T10:57:19.628+00:00 source 1ab0675b77637bc149af52e8ea5ee002d59683ff64f8219ac3e876279e8bad1a lake-manifest.json
+2026-12-27T10:57:19.628+00:00 source a9579c7233139eef44a27c4449a1ca5969f2ffeb2604a0bec79b93b95b194b10 verify.py
+2026-12-27T10:57:19.628+00:00 source 78ea9c80ad040a949a8b1224949bdb60b863c16d034bb0dc62a3bb5c7ad949fb Cat52/Definitions.lean
+2026-12-27T10:57:19.629+00:00 source 250148586247ceca2724a16a4e10db166606d520472ce4920cadebf9370c30bd Cat52/Bound.lean
+2026-12-27T10:57:19.629+00:00 source b55feeca0a584caf2ed673743cde8273ee86fee79e86749d30ce2e00522f9b21 Cat52/Deletion.lean
+2026-12-27T10:57:19.629+00:00 source 58713025bb27f5e3618678abbeac5446254b93484798412b602e4ccc4b46aa2a Cat52/Obstructions.lean
+2026-12-27T10:57:19.629+00:00 source cc88b31667dfa9208a7b7cb9084a4e4fe4911a202d47bd5990a882f6d4da6505 Cat52/Distance.lean
+2026-12-27T10:57:19.629+00:00 source 76be1c43c81127480d7718ac88a614f92379e3e887d7e319822003b68b72dcd1 Cat52/Construction.lean
+2026-12-27T10:57:19.630+00:00 source 880f34a4d32fbbb90d4101032b625593ab39451b8cb830315a41f4e7b4138fcd Cat52/Bridge.lean
+2026-12-27T10:57:19.630+00:00 source c749c0786ceb5a0365158bf9adc5dde347589b37f6c9a305431d71469edac36d Cat52/Answer.lean
+2026-12-27T10:57:19.630+00:00 source 288fccfc1fe47bbe9ba590515ffc2cd2f6cbb2a2e54ac104a27e686e4f40630f Cat52/Controls.lean
+2026-12-27T10:57:19.630+00:00 source 23f268557cde0dac0e7b7a8c5cf59c8c07da5ef0a7e36f1f506caaab8ff7396a Cat52.lean
+2026-12-27T10:57:19.630+00:00 source 892fb52b713949873a38436777dd895ca08f086d48fdbc5585d38956c19c8a59 Audit.lean
+2026-12-27T10:57:19.634+00:00 source audit 103 named declarations, 78 theorems
+2026-12-27T10:57:19.634+00:00 RUN lean --version
+2026-12-27T10:57:19.899+00:00 exit 0 wall 0.265
+2026-12-27T10:57:19.899+00:00 Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-27T10:57:19.899+00:00 RUN lake --version
+2026-12-27T10:57:19.978+00:00 exit 0 wall 0.079
+2026-12-27T10:57:19.978+00:00 Lake version 5.0.0-src+819816b (Lean version 4.33.1)
+2026-12-27T10:57:19.978+00:00 RUN git --no-optional-locks -C $PACKAGES/mathlib rev-parse HEAD
+2026-12-27T10:57:19.982+00:00 exit 0 wall 0.003
+2026-12-27T10:57:19.982+00:00 RUN git --no-optional-locks -C $PACKAGES/mathlib status --porcelain --untracked-files=no
+2026-12-27T10:57:20.006+00:00 exit 0 wall 0.025
+2026-12-27T10:57:20.006+00:00 dependency mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-27T10:57:20.006+00:00 RUN git --no-optional-locks -C $PACKAGES/plausible rev-parse HEAD
+2026-12-27T10:57:20.009+00:00 exit 0 wall 0.003
+2026-12-27T10:57:20.009+00:00 RUN git --no-optional-locks -C $PACKAGES/plausible status --porcelain --untracked-files=no
+2026-12-27T10:57:20.013+00:00 exit 0 wall 0.004
+2026-12-27T10:57:20.013+00:00 dependency plausible b7eb3304aeae834b12dda98993a37f6a41f6f0bb
+2026-12-27T10:57:20.013+00:00 RUN git --no-optional-locks -C $PACKAGES/LeanSearchClient rev-parse HEAD
+2026-12-27T10:57:20.015+00:00 exit 0 wall 0.002
+2026-12-27T10:57:20.015+00:00 RUN git --no-optional-locks -C $PACKAGES/LeanSearchClient status --porcelain --untracked-files=no
+2026-12-27T10:57:20.019+00:00 exit 0 wall 0.004
+2026-12-27T10:57:20.019+00:00 dependency LeanSearchClient 5f4d51b81cbd3f6b32b156bfad9056621a040404
+2026-12-27T10:57:20.019+00:00 RUN git --no-optional-locks -C $PACKAGES/importGraph rev-parse HEAD
+2026-12-27T10:57:20.022+00:00 exit 0 wall 0.002
+2026-12-27T10:57:20.022+00:00 RUN git --no-optional-locks -C $PACKAGES/importGraph status --porcelain --untracked-files=no
+2026-12-27T10:57:20.026+00:00 exit 0 wall 0.004
+2026-12-27T10:57:20.026+00:00 dependency importGraph 16f02aa7642864af59f1ff0e384a015994db9118
+2026-12-27T10:57:20.026+00:00 RUN git --no-optional-locks -C $PACKAGES/proofwidgets rev-parse HEAD
+2026-12-27T10:57:20.028+00:00 exit 0 wall 0.002
+2026-12-27T10:57:20.028+00:00 RUN git --no-optional-locks -C $PACKAGES/proofwidgets status --porcelain --untracked-files=no
+2026-12-27T10:57:20.032+00:00 exit 0 wall 0.005
+2026-12-27T10:57:20.032+00:00 dependency proofwidgets 4be2e3d5087eeb272cf5a8853b8f9dd025ef5957
+2026-12-27T10:57:20.033+00:00 RUN git --no-optional-locks -C $PACKAGES/aesop rev-parse HEAD
+2026-12-27T10:57:20.035+00:00 exit 0 wall 0.002
+2026-12-27T10:57:20.035+00:00 RUN git --no-optional-locks -C $PACKAGES/aesop status --porcelain --untracked-files=no
+2026-12-27T10:57:20.040+00:00 exit 0 wall 0.005
+2026-12-27T10:57:20.040+00:00 dependency aesop 3448c0bcc5ce01b2d1546e483ec3620e32df3d0e
+2026-12-27T10:57:20.040+00:00 RUN git --no-optional-locks -C $PACKAGES/Qq rev-parse HEAD
+2026-12-27T10:57:20.042+00:00 exit 0 wall 0.002
+2026-12-27T10:57:20.042+00:00 RUN git --no-optional-locks -C $PACKAGES/Qq status --porcelain --untracked-files=no
+2026-12-27T10:57:20.045+00:00 exit 0 wall 0.004
+2026-12-27T10:57:20.045+00:00 dependency Qq 92c15be17b7caf78c2ad767ec40f89052d908d81
+2026-12-27T10:57:20.046+00:00 RUN git --no-optional-locks -C $PACKAGES/batteries rev-parse HEAD
+2026-12-27T10:57:20.048+00:00 exit 0 wall 0.002
+2026-12-27T10:57:20.048+00:00 RUN git --no-optional-locks -C $PACKAGES/batteries status --porcelain --untracked-files=no
+2026-12-27T10:57:20.052+00:00 exit 0 wall 0.005
+2026-12-27T10:57:20.052+00:00 dependency batteries 4488d40d070b9700d4d5a6aa342f0d40c31b2a2d
+2026-12-27T10:57:20.052+00:00 RUN git --no-optional-locks -C $PACKAGES/Cli rev-parse HEAD
+2026-12-27T10:57:20.055+00:00 exit 0 wall 0.002
+2026-12-27T10:57:20.055+00:00 RUN git --no-optional-locks -C $PACKAGES/Cli status --porcelain --untracked-files=no
+2026-12-27T10:57:20.058+00:00 exit 0 wall 0.004
+2026-12-27T10:57:20.058+00:00 dependency Cli 6130a47896ce867c6a4a55373441e59e565bad0f
+2026-12-27T10:57:20.059+00:00 project objects initially empty, prebuilt dependency libraries 8
+2026-12-27T10:57:20.059+00:00 RUN lean -j1 -DwarningAsError=true -o $OUTPUT/cold/objects/Cat52/Definitions.olean Cat52/Definitions.lean
+2026-12-27T10:57:22.485+00:00 exit 0 wall 2.426
+2026-12-27T10:57:22.485+00:00 RUN lean -j1 -DwarningAsError=true -o $OUTPUT/cold/objects/Cat52/Bound.olean Cat52/Bound.lean
+2026-12-27T10:57:28.550+00:00 exit 0 wall 6.065
+2026-12-27T10:57:28.551+00:00 RUN lean -j1 -DwarningAsError=true -o $OUTPUT/cold/objects/Cat52/Deletion.olean Cat52/Deletion.lean
+2026-12-27T10:57:38.421+00:00 exit 0 wall 9.87
+2026-12-27T10:57:38.421+00:00 RUN lean -j1 -DwarningAsError=true -o $OUTPUT/cold/objects/Cat52/Obstructions.olean Cat52/Obstructions.lean
+2026-12-27T10:57:40.866+00:00 exit 0 wall 2.445
+2026-12-27T10:57:40.867+00:00 RUN lean -j1 -DwarningAsError=true -o $OUTPUT/cold/objects/Cat52/Distance.olean Cat52/Distance.lean
+2026-12-27T10:57:43.288+00:00 exit 0 wall 2.422
+2026-12-27T10:57:43.289+00:00 RUN lean -j1 -DwarningAsError=true -o $OUTPUT/cold/objects/Cat52/Construction.olean Cat52/Construction.lean
+2026-12-27T10:57:46.959+00:00 exit 0 wall 3.67
+2026-12-27T10:57:46.959+00:00 RUN lean -j1 -DwarningAsError=true -o $OUTPUT/cold/objects/Cat52/Bridge.olean Cat52/Bridge.lean
+2026-12-27T10:57:49.719+00:00 exit 0 wall 2.759
+2026-12-27T10:57:49.719+00:00 RUN lean -j1 -DwarningAsError=true -o $OUTPUT/cold/objects/Cat52/Answer.olean Cat52/Answer.lean
+2026-12-27T10:57:51.582+00:00 exit 0 wall 1.863
+2026-12-27T10:57:51.582+00:00 RUN lean -j1 -DwarningAsError=true -o $OUTPUT/cold/objects/Cat52/Controls.olean Cat52/Controls.lean
+2026-12-27T10:57:54.968+00:00 exit 0 wall 3.386
+2026-12-27T10:57:54.969+00:00 RUN lean -j1 -DwarningAsError=true -o $OUTPUT/cold/objects/Cat52.olean Cat52.lean
+2026-12-27T10:57:57.285+00:00 exit 0 wall 2.316
+2026-12-27T10:57:57.285+00:00 RUN lean -j1 -DwarningAsError=true -o $OUTPUT/cold/objects/Audit.olean Audit.lean
+2026-12-27T10:57:59.786+00:00 exit 0 wall 2.501
+2026-12-27T10:57:59.787+00:00 PASS axiom dependency check 103 allowed ['Classical.choice', 'Quot.sound', 'propext']
+2026-12-27T10:57:59.787+00:00 RUN leanchecker --verbose Cat52.Definitions
+2026-12-27T10:58:02.942+00:00 exit 0 wall 3.154
+2026-12-27T10:58:02.942+00:00 PASS replaying Cat52.Definitions
+2026-12-27T10:58:02.942+00:00 RUN leanchecker --verbose Cat52.Bound
+2026-12-27T10:58:06.325+00:00 exit 0 wall 3.382
+2026-12-27T10:58:06.325+00:00 PASS replaying Cat52.Bound
+2026-12-27T10:58:06.325+00:00 RUN leanchecker --verbose Cat52.Deletion
+2026-12-27T10:58:10.987+00:00 exit 0 wall 4.662
+2026-12-27T10:58:10.987+00:00 PASS replaying Cat52.Deletion
+2026-12-27T10:58:10.987+00:00 RUN leanchecker --verbose Cat52.Obstructions
+2026-12-27T10:58:13.684+00:00 exit 0 wall 2.697
+2026-12-27T10:58:13.684+00:00 PASS replaying Cat52.Obstructions
+2026-12-27T10:58:13.684+00:00 RUN leanchecker --verbose Cat52.Distance
+2026-12-27T10:58:16.545+00:00 exit 0 wall 2.86
+2026-12-27T10:58:16.545+00:00 PASS replaying Cat52.Distance
+2026-12-27T10:58:16.545+00:00 RUN leanchecker --verbose Cat52.Construction
+2026-12-27T10:58:20.495+00:00 exit 0 wall 3.95
+2026-12-27T10:58:20.496+00:00 PASS replaying Cat52.Construction
+2026-12-27T10:58:20.496+00:00 RUN leanchecker --verbose Cat52.Bridge
+2026-12-27T10:58:23.510+00:00 exit 0 wall 3.014
+2026-12-27T10:58:23.510+00:00 PASS replaying Cat52.Bridge
+2026-12-27T10:58:23.510+00:00 RUN leanchecker --verbose Cat52.Answer
+2026-12-27T10:58:26.277+00:00 exit 0 wall 2.767
+2026-12-27T10:58:26.277+00:00 PASS replaying Cat52.Answer
+2026-12-27T10:58:26.277+00:00 RUN leanchecker --verbose Cat52.Controls
+2026-12-27T10:58:29.012+00:00 exit 0 wall 2.734
+2026-12-27T10:58:29.012+00:00 PASS replaying Cat52.Controls
+2026-12-27T10:58:29.012+00:00 RUN lean -j1 -DwarningAsError=true ExactReplay.lean
+2026-12-27T10:58:33.219+00:00 exit 0 wall 4.207
+2026-12-27T10:58:33.220+00:00 PASS replaying Cat52
+2026-12-27T10:58:33.220+00:00 RUN leanchecker --verbose Audit
+2026-12-27T10:58:36.485+00:00 exit 0 wall 3.265
+2026-12-27T10:58:36.485+00:00 PASS replaying Audit
+2026-12-27T10:58:36.493+00:00 elapsed_s 76.868 child_user_s 37.777 child_system_s 34.692 peak_child_RSS_KiB_Linux 1790412
+2026-12-27T10:58:36.493+00:00 PASS clean project build, kernel replay 11 modules including wrapper and audit, 103 declarations
+PASS full report byte comparison and 12 negative controls
+2026-12-27T10:58:36.552+00:00 source audit 103 named declarations, 78 theorems
+2026-12-27T10:58:36.553+00:00 EXPECTED rejection duplicate missing, truncated, unexpected or duplicate declaration in axiom report
+2026-12-27T10:58:36.553+00:00 EXPECTED rejection omitted missing, truncated, unexpected or duplicate declaration in axiom report
+2026-12-27T10:58:36.554+00:00 EXPECTED rejection wrong-name missing, truncated, unexpected or duplicate declaration in axiom report
+2026-12-27T10:58:36.554+00:00 EXPECTED rejection truncated missing, truncated, unexpected or duplicate declaration in axiom report
+2026-12-27T10:58:36.554+00:00 EXPECTED rejection forbidden-axiom Cat52.answer unexpected axioms {'sorryAx'}
+2026-12-27T10:58:39.099+00:00 Original exit 0 errors at [] input SHA256 67729ed1c17cce6c96c5400e68e5313cef3e4d0f66489037e535d27fac42d5d8
+2026-12-27T10:58:41.037+00:00 Mutated exit 1 errors at [3, 4, 5, 6, 7, 8] input SHA256 36c208eac41bb0a3a1769d11f601cd16b4723bac938490b49bbd6cff3da5deda
+2026-12-27T10:58:41.037+00:00 PASS 5 report corruptions, 6 definition and boundary faults, joint witness and leaf controls
+C6 {'order': 60, 'branches': 30720, 'order_contradiction': 30719, 'feasible': 1} branches_not_excluded_at_or_above_3= 0
+  feasible ((0, 1, 5, 2, 4, 3), 'FFFNFFNFN', (Fraction(1, 1), True), (Fraction(3, 1), True), [('2', 7, 14, [1, 8, 14, 20, 23, 30])])
+induced P5 with minimum center {'order': 12, 'branches': 768, 'order_contradiction': 766, 'feasible': 2} branches_not_excluded_at_or_above_3= 0
+  feasible ((2, 1, 3, 0, 4), 'FFNFNN', (Fraction(1, 1), True), (Fraction(3, 1), True), [('2', 6, 12, [1, 7, 12, 17, 20])])
+  feasible ((2, 4, 1, 3, 0), 'NFNFNN', (Fraction(1, 1), True), (Fraction(3, 1), True), [('2', 6, 12, [1, 2, 7, 12, 15])])
+C5 (control) {'order': 12, 'branches': 384, 'order_contradiction': 382, 'feasible': 2, 'possible_ratio_ge_3': 2} branches_not_excluded_at_or_above_3= 2
+  feasible ((0, 1, 4, 2, 3), 'FFNFN', (Fraction(3, 2), False), None, [('3/2', 12, 18, [1, 13, 19, 25, 37]), ('5/2', 12, 30, [1, 13, 24, 32, 44]), ('3', 6, 18, [1, 10, 15, 20, 29])])
+  feasible ((0, 3, 1, 4, 2), 'NFNNN', (Fraction(3, 2), False), (Fraction(4, 1), True), [('3/2', 12, 18, [1, 7, 13, 19, 25]), ('11/4', 24, 66, [1, 24, 44, 67, 68]), ('3', 6, 18, [1, 6, 11, 16, 20])])
+K4 [1,3] OK, [1,2] xor={(0,3)}. C6 [3,5] OK. K4+C5 [5,15] OK, outer pair adjacent.
+a=0 repeated labels, empty, singleton, two isolated vertices and endpoints OK
+All proper vertex subsets of K4+C_n, n=6..9, exact edge-set comparisons: 15356
+Tent representation [4,8], 13 even/odd controls, both extreme labels checked
+Moving path start 8 to 7 adds exactly the cross edge (3,4)
+BFS / actual degrees on spine trees: 13 OK. One-edge tree has two degree-1 leaves at distance 1.
+PASS all checks

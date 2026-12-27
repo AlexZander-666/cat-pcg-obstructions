@@ -1,0 +1,84 @@
+{
+  "schema": "spark-local-lean-v1",
+  "source_repo": "AlexZander-666/cat-pcg-obstructions",
+  "source_commit": "393194355634374555141f33cb6393fd8d527db0",
+  "host": "spark-8f40",
+  "arch": "aarch64",
+  "clean_build": true,
+  "exit_code": 0,
+  "build_log_sha256": "1665510e7d08db89502f6d9ab5d0d072444690b78a3bf11da95d91b6ef342756",
+  "kernel_log_sha256": "b047b1bf5cbf13ae0808d63f31072f2b966a9a74bf90ade356a466bf1e201968",
+  "claims": [
+    {
+      "claim_id": "cat-pcg-obstructions-7",
+      "natural_statement": "For each n >= 6, K4 disjoint union C_n is a minimal induced obstruction to the hereditary interval difference class. There are infinitely many pairwise nonisomorphic minimal obstructions and no finite forbidden induced characterization. A cycle of length at least six forces 0 < a and b < 3a. The union at n = 5 admits [5,15]. For either empty-spine convention the literal degree-one class agrees with the difference class except at order one, also for the shifted fixed endpoints. Its sole minimal nonmember is K1 and no induced avoidance family characterizes it.",
+      "statement_hash": "3ca7603440b151aa4781eb3e914809df18f1b6ed9cafcd7a89435cdaac6a9df9",
+      "proof_declaration": "Cat52.verified",
+      "canonical_declaration": "Cat52.Statement",
+      "lean_file": "formal/Cat52.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "project_source_sha256": {
+    ".gitignore": "d781522b5e8568bddad4a73a41e8839fc34b848b1e916e41f959212ae19bcb32",
+    "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "NOTICE": "b14f1bcf323bf0e3cff1da5c6d459749fc1b5fcdf2475422797fde53a7602afe",
+    "check.py": "54eda05befc3f4e658eb802df28b57d0ee09a1b4646b622fa6f417815f2e366e",
+    "controls.py": "d3f34593902c4931c264a33b3b22a5a0b9a5f2eafd367178b0fd9152d89e0b04",
+    "expected.txt": "f8e13a24399591a1b445f55ee153027038bb7b1fe4673233e4c5d6986cb8c1a6",
+    "faults.py": "85bbf671841249527fa5800a8ad831fe3380b74ac0aea4976f438ed05eb667f9",
+    "formal/Audit.lean": "892fb52b713949873a38436777dd895ca08f086d48fdbc5585d38956c19c8a59",
+    "formal/Cat52.lean": "23f268557cde0dac0e7b7a8c5cf59c8c07da5ef0a7e36f1f506caaab8ff7396a",
+    "formal/Cat52/Answer.lean": "c749c0786ceb5a0365158bf9adc5dde347589b37f6c9a305431d71469edac36d",
+    "formal/Cat52/Bound.lean": "250148586247ceca2724a16a4e10db166606d520472ce4920cadebf9370c30bd",
+    "formal/Cat52/Bridge.lean": "880f34a4d32fbbb90d4101032b625593ab39451b8cb830315a41f4e7b4138fcd",
+    "formal/Cat52/Construction.lean": "76be1c43c81127480d7718ac88a614f92379e3e887d7e319822003b68b72dcd1",
+    "formal/Cat52/Controls.lean": "288fccfc1fe47bbe9ba590515ffc2cd2f6cbb2a2e54ac104a27e686e4f40630f",
+    "formal/Cat52/Definitions.lean": "78ea9c80ad040a949a8b1224949bdb60b863c16d034bb0dc62a3bb5c7ad949fb",
+    "formal/Cat52/Deletion.lean": "b55feeca0a584caf2ed673743cde8273ee86fee79e86749d30ce2e00522f9b21",
+    "formal/Cat52/Distance.lean": "cc88b31667dfa9208a7b7cb9084a4e4fe4911a202d47bd5990a882f6d4da6505",
+    "formal/Cat52/Obstructions.lean": "58713025bb27f5e3618678abbeac5446254b93484798412b602e4ccc4b46aa2a",
+    "formal/lake-manifest.json": "1ab0675b77637bc149af52e8ea5ee002d59683ff64f8219ac3e876279e8bad1a",
+    "formal/lakefile.toml": "ff953ccc9f58693869d9e33438ae00d5df2632ffb17e5155a4d99a2844557d69",
+    "formal/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "formal/verify.py": "a9579c7233139eef44a27c4449a1ca5969f2ffeb2604a0bec79b93b95b194b10",
+    "orders.py": "fcb6b05a1855334e3de5554dcbadd4cb7916872c0ae71fede24a583993f87e43"
+  },
+  "local_replay_modules": [
+    "Cat52.Definitions",
+    "Cat52.Bound",
+    "Cat52.Deletion",
+    "Cat52.Obstructions",
+    "Cat52.Distance",
+    "Cat52.Construction",
+    "Cat52.Bridge",
+    "Cat52.Answer",
+    "Cat52.Controls",
+    "Cat52",
+    "Audit"
+  ],
+  "project_module_count": 11,
+  "dependency_commits": {
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+    "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+    "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+    "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+    "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+    "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+    "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+    "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f"
+  },
+  "external_computational_certificate": {
+    "status": "PASS",
+    "depends_on_external_certificate": false,
+    "reason": "The proof uses only Lean terms. No result of the Python controls or enumeration enters a theorem."
+  },
+  "command": "python3 -IB check.py --packages \"$PACKAGES\" --out \"$OUTPUT\"",
+  "dependency_scope": "All project modules rebuilt. Pinned prebuilt dependencies. Paths in the build log are abbreviated as $PACKAGES and $OUTPUT.",
+  "kernel_log": "verification/kernel.log"
+}

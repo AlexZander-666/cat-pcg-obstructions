@@ -1,0 +1,367 @@
+replaying Cat52.Definitions
+replaying Cat52.Bound
+replaying Cat52.Deletion
+replaying Cat52.Obstructions
+replaying Cat52.Distance
+replaying Cat52.Construction
+replaying Cat52.Bridge
+replaying Cat52.Answer
+replaying Cat52.Controls
+replaying Cat52
+replaying Audit
+def Cat52.gap : ℕ → ℕ → ℕ :=
+fun x y => x - y + (y - x)
+def Cat52.Band : ℕ → ℕ → ℕ → ℕ → Prop :=
+fun a b x y => a ≤ Cat52.gap x y ∧ Cat52.gap x y ≤ b
+def Cat52.Labels : {V : Type} → SimpleGraph V → ℕ → ℕ → (V → ℕ) → Prop :=
+fun {V} G a b p => a ≤ b ∧ (∀ (x : V), 0 < p x) ∧ ∀ (x y : V), x ≠ y → (G.Adj x y ↔ Cat52.Band a b (p x) (p y))
+def Cat52.DiffAt : {V : Type} → SimpleGraph V → ℕ → ℕ → Prop :=
+fun {V} G a b => ∃ p, Cat52.Labels G a b p
+def Cat52.Difference : {V : Type} → SimpleGraph V → Prop :=
+fun {V} G => ∃ a b, Cat52.DiffAt G a b
+def Cat52.Leaf : {W : Type} → SimpleGraph W → W → Prop :=
+fun {W} T x => ∃! y, T.Adj x y
+structure Cat52.Frame {V W : Type} {k : ℕ} (T : SimpleGraph W) (l : V → W) (s : Fin k → W) : Prop
+number of parameters: 6
+fields:
+  Cat52.Frame.tree : T.IsTree
+  Cat52.Frame.leaf_inj : Function.Injective l
+  Cat52.Frame.leaves : ∀ (x : W), Cat52.Leaf T x ↔ x ∈ Set.range l
+  Cat52.Frame.spine_inj : Function.Injective s
+  Cat52.Frame.spine : ∀ (x : W), ¬Cat52.Leaf T x ↔ x ∈ Set.range s
+  Cat52.Frame.path : ∀ (i j : Fin k), T.Adj (s i) (s j) ↔ (SimpleGraph.pathGraph k).Adj i j
+constructor:
+  Cat52.Frame.mk {V W : Type} {k : ℕ} {T : SimpleGraph W} {l : V → W} {s : Fin k → W} (tree : T.IsTree)
+    (leaf_inj : Function.Injective l) (leaves : ∀ (x : W), Cat52.Leaf T x ↔ x ∈ Set.range l)
+    (spine_inj : Function.Injective s) (spine : ∀ (x : W), ¬Cat52.Leaf T x ↔ x ∈ Set.range s)
+    (path : ∀ (i j : Fin k), T.Adj (s i) (s j) ↔ (SimpleGraph.pathGraph k).Adj i j) : Cat52.Frame T l s
+def Cat52.TreeAt : Bool → {V : Type} → SimpleGraph V → ℕ → ℕ → Prop :=
+fun allowEmpty {V} G A B =>
+  A ≤ B ∧
+    ∃ W,
+      ∃ (_ : Finite W),
+        ∃ T k l s,
+          (0 < k ∨ allowEmpty = true) ∧
+            Cat52.Frame T l s ∧ ∀ (x y : V), x ≠ y → (G.Adj x y ↔ A ≤ T.dist (l x) (l y) ∧ T.dist (l x) (l y) ≤ B)
+def Cat52.Literal : Bool → {V : Type} → SimpleGraph V → Prop :=
+fun allowEmpty {V} G => ∃ A B, Cat52.TreeAt allowEmpty G A B
+@[reducible] def Cat52.Property : Type 1 :=
+(V : Type) → SimpleGraph V → Prop
+def Cat52.MinForbidden : Cat52.Property → {V : Type} → SimpleGraph V → Prop :=
+fun P {V} G => ¬P V G ∧ ∀ (S : Set V), S ≠ Set.univ → P (↑S) (SimpleGraph.induce S G)
+structure Cat52.Graph : Type 1
+number of parameters: 0
+fields:
+  Cat52.Graph.V : Type
+  Cat52.Graph.finite : Finite self.V
+  Cat52.Graph.graph : SimpleGraph self.V
+constructor:
+  Cat52.Graph.mk (V : Type) (finite : Finite V) (graph : SimpleGraph V) : Cat52.Graph
+def Cat52.InfinitelyMany : Cat52.Property → Prop :=
+fun P => ∃ f, (∀ (i : ℕ), Cat52.MinForbidden P (f i).graph) ∧ ∀ (i j : ℕ), Nonempty ((f i).graph ≃g (f j).graph) → i = j
+def Cat52.Forbids : {I : Type} → Cat52.Property → (I → Cat52.Graph) → Prop :=
+fun {I} P F => ∀ (V : Type) [Finite V] (G : SimpleGraph V), P V G ↔ ∀ (i : I), ¬Nonempty ((F i).graph ↪g G)
+def Cat52.FiniteBasis : Cat52.Property → Prop :=
+fun P => ∃ k f, Cat52.Forbids P f
+def Cat52.exampleGraph : (n : ℕ) → SimpleGraph (Fin 4 ⊕ Fin n) :=
+fun n => ⊤ ⊕g SimpleGraph.cycleGraph n
+def Cat52.Problem52 : Prop :=
+(Cat52.InfinitelyMany @Cat52.Difference ∧ ¬Cat52.FiniteBasis @Cat52.Difference) ∧
+  ∀ (e : Bool), ¬Cat52.InfinitelyMany (@Cat52.Literal e) ∧ ¬Cat52.FiniteBasis (@Cat52.Literal e)
+def Cat52.cutPos : {n : ℕ} → Fin n → Fin n → ℕ :=
+fun {n} c i => if ↑c < ↑i then ↑i - ↑c else n - ↑c + ↑i
+def Cat52.cyclePos : {n : ℕ} → Fin n → ℕ :=
+fun {n} i => if ↑i = 0 then 1 else if 2 * ↑i < n then 6 * ↑i - 1 else if 2 * ↑i ≤ n + 1 then 3 * n else 6 * (n - ↑i) + 2
+def Cat52.afterCliqueCut : Fin 4 → Fin 4 → ℕ :=
+fun c i => 1 + 4 * if ↑i < ↑c then ↑i else ↑i - 1
+def Cat52.obstruction : ℕ → Cat52.Graph :=
+fun i => { V := Fin 4 ⊕ Fin (i + 6), finite := ⋯, graph := Cat52.exampleGraph (i + 6) }
+def Cat52.comb : {V : Type} → {k : ℕ} → (V → Fin k) → SimpleGraph (V ⊕ Fin k) :=
+fun {V} {k} p =>
+  {
+    Adj := fun x x_1 =>
+      match x, x_1 with
+      | Sum.inl val, Sum.inl val_1 => False
+      | Sum.inl x, Sum.inr i => p x = i
+      | Sum.inr i, Sum.inl x => p x = i
+      | Sum.inr i, Sum.inr j => (SimpleGraph.pathGraph k).Adj i j,
+    symm := ⋯, loopless := ⋯ }
+def Cat52.six : Fin 6 → ℕ :=
+fun x =>
+  match x with
+  | ⟨0, isLt⟩ => 1
+  | ⟨1, isLt⟩ => 4
+  | ⟨2, isLt⟩ => 8
+  | ⟨3, isLt⟩ => 13
+  | ⟨4, isLt⟩ => 10
+  | ⟨5, isLt⟩ => 6
+def Cat52.five : Fin 5 → ℕ :=
+fun x =>
+  match x with
+  | ⟨0, isLt⟩ => 1
+  | ⟨1, isLt⟩ => 9
+  | ⟨2, isLt⟩ => 17
+  | ⟨3, isLt⟩ => 5
+  | ⟨4, isLt⟩ => 13
+Cat52.gap_comm (x y : ℕ) : Cat52.gap x y = Cat52.gap y x
+Cat52.band_comm (a b x y : ℕ) : Cat52.Band a b x y ↔ Cat52.Band a b y x
+Cat52.band_ordered {a b x y : ℕ} (h : x ≤ y) : Cat52.Band a b x y ↔ x + a ≤ y ∧ y ≤ x + b
+Cat52.path_bound_ordered {a b m y z u w : ℕ} (hmy : m ≤ y) (hyz : y ≤ z) (hmu : m ≤ u) (hmw : m ≤ w)
+  (h₁ : Cat52.Band a b m y) (h₂ : Cat52.Band a b m z) (h₃ : Cat52.Band a b y u) (h₄ : Cat52.Band a b z w)
+  (h₅ : ¬Cat52.Band a b y z) (h₆ : ¬Cat52.Band a b z u) (h₇ : ¬Cat52.Band a b y w) (h₈ : ¬Cat52.Band a b u w) :
+  0 < a ∧ b < 3 * a
+Cat52.path_bound {a b m y z u w : ℕ} (hmy : m ≤ y) (hmz : m ≤ z) (hmu : m ≤ u) (hmw : m ≤ w) (h₁ : Cat52.Band a b m y)
+  (h₂ : Cat52.Band a b m z) (h₃ : Cat52.Band a b y u) (h₄ : Cat52.Band a b z w) (h₅ : ¬Cat52.Band a b y z)
+  (h₆ : ¬Cat52.Band a b z u) (h₇ : ¬Cat52.Band a b y w) (h₈ : ¬Cat52.Band a b u w) : 0 < a ∧ b < 3 * a
+Cat52.clique_bound {a b x y z t : ℕ} (hxy : Cat52.Band a b x y) (hxz : Cat52.Band a b x z) (hxt : Cat52.Band a b x t)
+  (hyz : Cat52.Band a b y z) (hyt : Cat52.Band a b y t) (hzt : Cat52.Band a b z t) : 3 * a ≤ b
+Cat52.sub_one {n : ℕ} (i j : Fin n) : ↑(i - j) = 1 ↔ ↑i = ↑j + 1 ∨ ↑i = 0 ∧ ↑j + 1 = n ∧ 1 < n
+Cat52.cycle_edges {n : ℕ} (hn : 2 ≤ n) (i j : Fin n) :
+  (SimpleGraph.cycleGraph n).Adj i j ↔ ↑i + 1 = ↑j ∨ ↑j + 1 = ↑i ∨ ↑i = 0 ∧ ↑j + 1 = n ∨ ↑j = 0 ∧ ↑i + 1 = n
+Cat52.cycle_shift {n : ℕ} [NeZero n] (c i j : Fin n) :
+  (SimpleGraph.cycleGraph n).Adj (c + i) (c + j) ↔ (SimpleGraph.cycleGraph n).Adj i j
+Cat52.cycle_bound {a b n : ℕ} (hn : 6 ≤ n) {p : Fin n → ℕ} (hp : Cat52.Labels (SimpleGraph.cycleGraph n) a b p) :
+  0 < a ∧ b < 3 * a
+Cat52.Labels.pull {a b : ℕ} {V W : Type} {G : SimpleGraph V} {H : SimpleGraph W} {p : W → ℕ} (hp : Cat52.Labels H a b p)
+  (f : G ↪g H) : Cat52.Labels G a b (p ∘ ⇑f)
+Cat52.hereditary {V W : Type} {G : SimpleGraph V} {H : SimpleGraph W} (h : Cat52.Difference H) (f : G ↪g H) :
+  Cat52.Difference G
+Cat52.not_difference {n : ℕ} (hn : 6 ≤ n) : ¬Cat52.Difference (Cat52.exampleGraph n)
+Cat52.cutPos_pos {n : ℕ} (c i : Fin n) : 0 < Cat52.cutPos c i
+Cat52.cut_edges {n : ℕ} (hn : 6 ≤ n) (c i j : Fin n) (hi : i ≠ c) (hj : j ≠ c) :
+  (SimpleGraph.cycleGraph n).Adj i j ↔ Cat52.Band 1 3 (5 + 3 * Cat52.cutPos c i) (5 + 3 * Cat52.cutPos c j)
+Cat52.cyclePos_pos {n : ℕ} (i : Fin n) : 0 < Cat52.cyclePos i
+Cat52.cyclePos_edges {n : ℕ} (hn : 6 ≤ n) (i j : Fin n) :
+  (SimpleGraph.cycleGraph n).Adj i j ↔ Cat52.Band 4 8 (17 + Cat52.cyclePos i) (17 + Cat52.cyclePos j)
+Cat52.afterCliqueCut_bounds (c i : Fin 4) : 1 ≤ Cat52.afterCliqueCut c i ∧ Cat52.afterCliqueCut c i ≤ 9
+Cat52.afterCliqueCut_adj (c i j : Fin 4) (hi : i ≠ c) (hj : j ≠ c) (hne : i ≠ j) :
+  Cat52.Band 4 8 (Cat52.afterCliqueCut c i) (Cat52.afterCliqueCut c j)
+Cat52.off_vertex {V : Type} {G : SimpleGraph V} {a b : ℕ} {S : Set V} {c : V} (h : c ∉ S) (p : V → ℕ) (hab : a ≤ b)
+  (hpos : ∀ (i : V), i ≠ c → 0 < p i)
+  (hadj : ∀ (i j : V), i ≠ c → j ≠ c → i ≠ j → (G.Adj i j ↔ Cat52.Band a b (p i) (p j))) :
+  Cat52.DiffAt (SimpleGraph.induce S G) a b
+Cat52.missing_cycle {n : ℕ} (hn : 6 ≤ n) {S : Set (Fin 4 ⊕ Fin n)} (c : Fin n) (h : Sum.inr c ∉ S) :
+  Cat52.DiffAt (SimpleGraph.induce S (Cat52.exampleGraph n)) 1 3
+Cat52.missing_clique {n : ℕ} (hn : 6 ≤ n) {S : Set (Fin 4 ⊕ Fin n)} (c : Fin 4) (h : Sum.inl c ∉ S) :
+  Cat52.DiffAt (SimpleGraph.induce S (Cat52.exampleGraph n)) 4 8
+Cat52.example_minimal {n : ℕ} (hn : 6 ≤ n) : Cat52.MinForbidden (@Cat52.Difference) (Cat52.exampleGraph n)
+Cat52.Forbids.down {V W : Type} {G : SimpleGraph V} {H : SimpleGraph W} {I : Type} {P : Cat52.Property}
+  {F : I → Cat52.Graph} (hf : Cat52.Forbids P F) [Finite V] [Finite W] (h : P W H) (f : G ↪g H) : P V G
+Cat52.small_embedding {V : Type} {G : SimpleGraph V} {n : ℕ} (hn : 6 ≤ n) [Finite V] (f : G ↪g Cat52.exampleGraph n)
+  (hs : Nat.card V < n + 4) : Cat52.Difference G
+Cat52.bounded_test (k : ℕ) :
+  ∃ n,
+    6 ≤ n ∧
+      k < n ∧
+        ¬Cat52.Difference (Cat52.exampleGraph n) ∧
+          ∀ (U : Type) [Finite U] (J : SimpleGraph U),
+            Nat.card U ≤ k → ∀ (a : J ↪g Cat52.exampleGraph n), Cat52.Difference J
+Cat52.obstruction_order (i : ℕ) : Nat.card (Cat52.obstruction i).V = i + 10
+Cat52.infinitely_many : Cat52.InfinitelyMany @Cat52.Difference
+Cat52.no_finite_basis : ¬Cat52.FiniteBasis @Cat52.Difference
+Cat52.leaf_iff_degree_one {W : Type} {T : SimpleGraph W} (x : W) [Fintype ↑(T.neighborSet x)] :
+  Cat52.Leaf T x ↔ T.degree x = 1
+Cat52.Leaf.agree {W : Type} {T : SimpleGraph W} {x y z : W} (h : Cat52.Leaf T x) (hy : T.Adj x y) (hz : T.Adj x z) :
+  y = z
+Cat52.adjacent_leaves {W : Type} {T : SimpleGraph W} (hc : T.Connected) {x y : W} (hx : Cat52.Leaf T x)
+  (hy : Cat52.Leaf T y) (hxy : T.Adj x y) (z : W) : z = x ∨ z = y
+Cat52.leaf_distance {W : Type} {T : SimpleGraph W} (hc : T.Connected) {x y z : W} (hx : Cat52.Leaf T x)
+  (hxy : T.Adj x y) (hxz : x ≠ z) : T.dist x z = T.dist y z + 1
+Cat52.potential_distance {W : Type} {T : SimpleGraph W} (hc : T.Connected) (f : W → ℕ)
+  (step : ∀ (x y : W), T.Adj x y → f x ≤ f y + 1) (x y : W) : f x ≤ f y + T.dist x y
+Cat52.Frame.isLeaf {V W : Type} {T : SimpleGraph W} {k : ℕ} {l : V → W} {s : Fin k → W} (F : Cat52.Frame T l s)
+  (x : V) : Cat52.Leaf T (l x)
+Cat52.Frame.notLeaf {V W : Type} {T : SimpleGraph W} {k : ℕ} {l : V → W} {s : Fin k → W} (F : Cat52.Frame T l s)
+  (i : Fin k) : ¬Cat52.Leaf T (s i)
+Cat52.Frame.different {V W : Type} {T : SimpleGraph W} {k : ℕ} {l : V → W} {s : Fin k → W} (F : Cat52.Frame T l s)
+  (x : V) (i : Fin k) : l x ≠ s i
+Cat52.Frame.attached {V W : Type} {T : SimpleGraph W} {k : ℕ} {l : V → W} {s : Fin k → W} (F : Cat52.Frame T l s)
+  (hk : 0 < k) (x : V) : ∃ i, T.Adj (l x) (s i)
+Cat52.Frame.projection {V W : Type} {T : SimpleGraph W} {k : ℕ} {l : V → W} {s : Fin k → W} (F : Cat52.Frame T l s)
+  (hk : 0 < k) : ∃ p, (∀ (i : Fin k), p (s i) = i) ∧ ∀ (x y : W), T.Adj x y → ↑(p x) ≤ ↑(p y) + 1
+Cat52.Frame.spine_upper {V W : Type} {T : SimpleGraph W} {k : ℕ} {l : V → W} {s : Fin k → W} (F : Cat52.Frame T l s)
+  (i j : Fin k) (hij : ↑i ≤ ↑j) : T.dist (s i) (s j) ≤ ↑j - ↑i
+Cat52.Frame.spine_distance {V W : Type} {T : SimpleGraph W} {k : ℕ} {l : V → W} {s : Fin k → W} (F : Cat52.Frame T l s)
+  (i j : Fin k) : T.dist (s i) (s j) = Cat52.gap ↑i ↑j
+Cat52.Frame.leaf_formula {V W : Type} {T : SimpleGraph W} {k : ℕ} {l : V → W} {s : Fin k → W} (F : Cat52.Frame T l s)
+  {x y : V} (h : x ≠ y) {i j : Fin k} (hx : T.Adj (l x) (s i)) (hy : T.Adj (l y) (s j)) :
+  T.dist (l x) (l y) = Cat52.gap ↑i ↑j + 2
+Cat52.acyclic_of_rank {V : Type} {T : SimpleGraph V} (r : V → ℕ)
+  (uniq : ∀ (x y z : V), T.Adj x y → T.Adj x z → r y ≤ r x → r z ≤ r x → y = z) : T.IsAcyclic
+Cat52.comb_leaf {V : Type} {k : ℕ} (p : V → Fin k) (x : V) : Cat52.Leaf (Cat52.comb p) (Sum.inl x)
+Cat52.comb_tree {V : Type} {k : ℕ} (p : V → Fin k) (hk : 0 < k) : (Cat52.comb p).IsTree
+Cat52.comb_spine {V : Type} {k : ℕ} [Nontrivial V] {p : V → Fin k} (hl : ∃ x, ↑(p x) = 0) (hr : ∃ x, ↑(p x) + 1 = k)
+  (i : Fin k) : ¬Cat52.Leaf (Cat52.comb p) (Sum.inr i)
+Cat52.comb_frame {V : Type} {k : ℕ} [Nontrivial V] {p : V → Fin k} (hl : ∃ x, ↑(p x) = 0) (hr : ∃ x, ↑(p x) + 1 = k) :
+  Cat52.Frame (Cat52.comb p) Sum.inl Sum.inr
+Cat52.DiffAt.toTree {V : Type} [Finite V] [Nontrivial V] {G : SimpleGraph V} {a b : ℕ} (h : Cat52.DiffAt G a b)
+  (e : Bool) : Cat52.TreeAt e G (a + 2) (b + 2)
+Cat52.edgeless_at {V : Type} {G : SimpleGraph V} {a b : ℕ} [Finite V] (h : ∀ (x y : V), x ≠ y → ¬G.Adj x y)
+  (hab : a ≤ b) : Cat52.DiffAt G a b
+Cat52.difference_small {V : Type} (G : SimpleGraph V) [Subsingleton V] : Cat52.Difference G
+Cat52.empty_tree {V : Type} {A B : ℕ} (e : Bool) (G : SimpleGraph V) [IsEmpty V] (hab : A ≤ B) : Cat52.TreeAt e G A B
+Cat52.Frame.empty_spine_dist {V W : Type} {T : SimpleGraph W} {l : V → W} {s : Fin 0 → W} (F : Cat52.Frame T l s)
+  {x y : V} (h : x ≠ y) : T.dist (l x) (l y) = 1
+Cat52.TreeAt.unshift {V : Type} {G : SimpleGraph V} {e : Bool} {A B : ℕ} [Finite V] (h : Cat52.TreeAt e G A B)
+  (hb : 2 ≤ B) : Cat52.DiffAt G (A - 2) (B - 2)
+Cat52.TreeAt.below_two {V : Type} {G : SimpleGraph V} {e : Bool} {A B : ℕ} [Finite V] (h : Cat52.TreeAt e G A B)
+  (hb : B < 2) : Cat52.Difference G
+Cat52.Literal.toDifference {V : Type} {G : SimpleGraph V} {e : Bool} [Finite V] (h : Cat52.Literal e G) :
+  Cat52.Difference G
+Cat52.TreeAt.not_singleton {V : Type} {G : SimpleGraph V} {e : Bool} {A B : ℕ} (h : Cat52.TreeAt e G A B) :
+  Nat.card V ≠ 1
+Cat52.Literal.not_singleton {V : Type} {G : SimpleGraph V} {e : Bool} (h : Cat52.Literal e G) : Nat.card V ≠ 1
+Cat52.shifted_iff {V : Type} [Finite V] (e : Bool) (G : SimpleGraph V) (a b : ℕ) :
+  Cat52.TreeAt e G (a + 2) (b + 2) ↔ Nat.card V ≠ 1 ∧ Cat52.DiffAt G a b
+Cat52.literal_iff {V : Type} [Finite V] (e : Bool) (G : SimpleGraph V) :
+  Cat52.Literal e G ↔ Nat.card V ≠ 1 ∧ Cat52.Difference G
+Cat52.singleton_type_iso {V W : Type} (h : Nat.card V = 1) (h' : Nat.card W = 1) (G : SimpleGraph V)
+  (H : SimpleGraph W) : Nonempty (G ≃g H)
+Cat52.literal_minimal_iff {V : Type} (e : Bool) (G : SimpleGraph V) :
+  Cat52.MinForbidden (@Cat52.Literal e) G ↔ Nat.card V = 1
+Cat52.literal_not_infinite (e : Bool) : ¬Cat52.InfinitelyMany (@Cat52.Literal e)
+Cat52.literal_two (e : Bool) : Cat52.Literal e ⊥
+Cat52.literal_no_family (e : Bool) {I : Type} (f : I → Cat52.Graph) : ¬Cat52.Forbids (@Cat52.Literal e) f
+Cat52.literal_no_finite_basis (e : Bool) : ¬Cat52.FiniteBasis (@Cat52.Literal e)
+Cat52.answer : Cat52.Problem52
+Cat52.six_positive : Cat52.DiffAt (SimpleGraph.cycleGraph 6) 3 5
+Cat52.four_positive : Cat52.DiffAt ⊤ 1 3
+Cat52.four_negative : ¬Cat52.DiffAt ⊤ 1 2
+Cat52.six_joint_negative : ¬Cat52.Difference (Cat52.exampleGraph 6)
+Cat52.five_joint_positive : Cat52.DiffAt (Cat52.exampleGraph 5) 5 15
+Cat52.zero_clique : Cat52.DiffAt ⊤ 0 0
+Cat52.six_zero_impossible (b : ℕ) : ¬Cat52.DiffAt (SimpleGraph.cycleGraph 6) 0 b
+Cat52.singleton_control (e : Bool) (a b : ℕ) (hab : a ≤ b) : Cat52.DiffAt ⊥ a b ∧ ¬Cat52.Literal e ⊥
+Cat52.one_edge_allowed : Cat52.TreeAt true ⊤ 1 1
+Cat52.one_edge_excluded : ¬Cat52.TreeAt false ⊤ 1 1
+Cat52.edgeless_star {V : Type} [Finite V] [Nontrivial V] (e : Bool) : Cat52.TreeAt e ⊥ 3 3
+def Cat52.Statement : Prop :=
+(∀ (n a b : ℕ), 6 ≤ n → Cat52.DiffAt (SimpleGraph.cycleGraph n) a b → 0 < a ∧ b < 3 * a) ∧
+  (∀ (n : ℕ),
+      6 ≤ n →
+        ¬Cat52.Difference (Cat52.exampleGraph n) ∧
+          ∀ (S : Set (Fin 4 ⊕ Fin n)), S ≠ Set.univ → Cat52.Difference (SimpleGraph.induce S (Cat52.exampleGraph n))) ∧
+    Cat52.DiffAt (Cat52.exampleGraph 5) 5 15 ∧
+      (∀ (k : ℕ),
+          ∃ n,
+            6 ≤ n ∧
+              k < n ∧
+                ¬Cat52.Difference (Cat52.exampleGraph n) ∧
+                  ∀ (U : Type) [Finite U] (J : SimpleGraph U),
+                    Nat.card U ≤ k → ∀ (a : J ↪g Cat52.exampleGraph n), Cat52.Difference J) ∧
+        (∃ f,
+            (∀ (i : ℕ), Cat52.MinForbidden (@Cat52.Difference) (f i).graph) ∧
+              ∀ (i j : ℕ), Nonempty ((f i).graph ≃g (f j).graph) → i = j) ∧
+          (¬∃ k f, Cat52.Forbids (@Cat52.Difference) f) ∧
+            (∀ (e : Bool) (V : Type) [Finite V] (G : SimpleGraph V) (a b : ℕ),
+                Cat52.TreeAt e G (a + 2) (b + 2) ↔ Nat.card V ≠ 1 ∧ Cat52.DiffAt G a b) ∧
+              (∀ (e : Bool) (V : Type) [Finite V] (G : SimpleGraph V),
+                  Cat52.Literal e G ↔ Nat.card V ≠ 1 ∧ Cat52.Difference G) ∧
+                (∀ (e : Bool) (V : Type) [Finite V] (G : SimpleGraph V),
+                    Cat52.MinForbidden (@Cat52.Literal e) G ↔ Nat.card V = 1) ∧
+                  (∀ (e : Bool), ¬Cat52.InfinitelyMany (@Cat52.Literal e)) ∧
+                    ∀ (e : Bool) (I : Type) (f : I → Cat52.Graph), ¬Cat52.Forbids (@Cat52.Literal e) f
+Cat52.verified : Cat52.Statement
+'Cat52.gap' does not depend on any axioms
+'Cat52.Band' does not depend on any axioms
+'Cat52.Labels' does not depend on any axioms
+'Cat52.DiffAt' does not depend on any axioms
+'Cat52.Difference' does not depend on any axioms
+'Cat52.Leaf' does not depend on any axioms
+'Cat52.Frame' depends on axioms: [propext, Quot.sound]
+'Cat52.TreeAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.Literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.Property' does not depend on any axioms
+'Cat52.MinForbidden' depends on axioms: [propext, Quot.sound]
+'Cat52.Graph' does not depend on any axioms
+'Cat52.InfinitelyMany' depends on axioms: [propext, Quot.sound]
+'Cat52.Forbids' does not depend on any axioms
+'Cat52.FiniteBasis' does not depend on any axioms
+'Cat52.exampleGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.Problem52' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.gap_comm' depends on axioms: [propext, Quot.sound]
+'Cat52.band_comm' depends on axioms: [propext, Quot.sound]
+'Cat52.band_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.path_bound_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.path_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.clique_bound' depends on axioms: [propext, Quot.sound]
+'Cat52.sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.cycle_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.cycle_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.cycle_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.Labels.pull' does not depend on any axioms
+'Cat52.hereditary' does not depend on any axioms
+'Cat52.not_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.cutPos' does not depend on any axioms
+'Cat52.cutPos_pos' depends on axioms: [propext, Quot.sound]
+'Cat52.cut_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.cyclePos' does not depend on any axioms
+'Cat52.cyclePos_pos' depends on axioms: [propext, Quot.sound]
+'Cat52.cyclePos_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.afterCliqueCut' does not depend on any axioms
+'Cat52.afterCliqueCut_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.afterCliqueCut_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.off_vertex' depends on axioms: [propext, Quot.sound]
+'Cat52.missing_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.missing_clique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.example_minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.Forbids.down' depends on axioms: [propext, Quot.sound]
+'Cat52.small_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.bounded_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.obstruction_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.infinitely_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.no_finite_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.leaf_iff_degree_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.Leaf.agree' does not depend on any axioms
+'Cat52.adjacent_leaves' does not depend on any axioms
+'Cat52.leaf_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.potential_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.Frame.isLeaf' depends on axioms: [propext, Quot.sound]
+'Cat52.Frame.notLeaf' depends on axioms: [propext, Quot.sound]
+'Cat52.Frame.different' depends on axioms: [propext, Quot.sound]
+'Cat52.Frame.attached' depends on axioms: [propext, Quot.sound]
+'Cat52.Frame.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.Frame.spine_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.Frame.spine_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.Frame.leaf_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.acyclic_of_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.comb' depends on axioms: [propext, Quot.sound]
+'Cat52.comb_leaf' depends on axioms: [propext, Quot.sound]
+'Cat52.comb_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.comb_spine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.comb_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.DiffAt.toTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.edgeless_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.difference_small' does not depend on any axioms
+'Cat52.empty_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.Frame.empty_spine_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.TreeAt.unshift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.TreeAt.below_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.Literal.toDifference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.TreeAt.not_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.Literal.not_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.shifted_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.literal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.singleton_type_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.literal_minimal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.literal_not_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.literal_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.literal_no_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.literal_no_finite_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.six' depends on axioms: [propext]
+'Cat52.six_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.four_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.four_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.six_joint_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.five' depends on axioms: [propext]
+'Cat52.five_joint_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.zero_clique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.six_zero_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.singleton_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.one_edge_allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.one_edge_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.edgeless_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.Statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cat52.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
