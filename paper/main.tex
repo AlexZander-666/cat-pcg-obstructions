@@ -1,0 +1,244 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+pdftitle={Minimal forbidden induced subgraphs for Cat-PCG},
+pdfauthor={Bowen Zuo and Xiaojuan Luo}]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\D}{\mathcal D}
+\newcommand{\T}{\mathcal T}
+\newcommand{\sq}{\mathbin{\dot\cup}}
+\setlength{\emergencystretch}{1.5em}
+\title{\bfseries Minimal forbidden induced subgraphs\\for Cat-PCG}
+\author{Bowen Zuo \qquad Xiaojuan Luo\thanks{Corresponding author.}\\[3pt]
+\small East China University of Science and Technology\\
+\small\texttt{blackwhitez246@gmail.com}\qquad\texttt{luoxj@ecust.edu.cn}}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer the last two parts of Problem 7 of Antony, Lafond, Monti and
+Sinaimeri for the hereditary class defined by interval difference
+labellings. For every $n\ge6$, the disjoint union of a four-vertex
+clique and an $n$-cycle is a minimal forbidden induced subgraph.
+The class therefore has no finite induced obstruction set. A five-vertex
+path centred at a minimum label forces an upper bound on the ratio of
+the interval endpoints. Two explicit labellings prove minimality.
+We also resolve a small-order exception when leaves are required to have
+degree one.
+\end{abstract}
+
+\section{One interval for the whole graph}
+All graphs are finite and simple. Write $G\in\D_{a,b}$ if $0\le a\le b$
+are integers and there is a map $p:V(G)\to\mathbb Z_{>0}$ satisfying
+\[
+ xy\in E(G)\quad\Longleftrightarrow\quad
+ a\le |p(x)-p(y)|\le b\qquad (x\ne y).
+\]
+Labels may coincide and may skip positions. Write $\D=\bigcup_{a,b}\D_{a,b}$.
+One pair of endpoints governs all components. Restriction to a vertex
+set preserves the same labelling and endpoints. In particular $\D$ is
+hereditary and includes both the empty graph and $K_1$.
+
+Antony et al.~\cite{source} use this description in Theorem~1,
+Proposition~1 and the discussion of heredity on p.~17. Their Theorem~7
+and Figure~2 include the singleton. Their Theorem~18 gives
+$K_4\sq C_6$ as an example showing failure of closure under disjoint
+union. We prove the following uniform statement directly from the
+definition. Section~\ref{trees} treats the exact leaf convention in
+Definitions~1 and~2 of~\cite{source} separately.
+
+\begin{thm}\label{main}
+For every $n\ge6$, the graph $G_n=K_4\sq C_n$ lies outside $\D$,
+but every proper induced subgraph of $G_n$ belongs to $\D$.
+Consequently $\D$ has infinitely many pairwise nonisomorphic minimal
+obstructions and no finite forbidden induced-subgraph characterization.
+\end{thm}
+This answers the last two questions in \cite[Problem~7]{source}.
+We do not classify all obstructions of a given order.
+
+\section{A local bound at the minimum}
+\begin{lem}\label{cycle}
+If $C_n\in\D_{a,b}$ and $n\ge6$, then $a>0$ and $b<3a$.
+\end{lem}
+\begin{proof}
+Pick a minimum-labelled vertex $m$ of the cycle and name its neighbours
+$y,z$ in nondecreasing order of their labels. Let $u$ and $w$ be their
+respective other neighbours. The vertices in order $u,y,m,z,w$ induce
+a path, since $n\ge6$. In inequalities we use a vertex name for its label.
+
+We have $0\le z-y\le z-m\le b$. The nonedge $yz$ gives $z-y<a$,
+excluding $a=0$. If $u\le y$, then
+$a\le y-u\le z-u\le z-m\le b$, contrary to the nonedge $uz$.
+Thus $u\ge y+a>z$. Since $u-z\le u-y\le b$, the same nonedge
+gives $u-z<a$. The edge $zw$ now leaves two possibilities.
+
+\smallskip\noindent
+\emph{If $w\le z-a$,} then $m\le w<y$. We have $y-w\le y-m\le b$,
+so $yw$ being a nonedge gives $y-w<a$. Also $u-w\ge u-y\ge a$.
+Since $uw$ is a nonedge,
+\[
+ b<u-w=(u-z)+(z-y)+(y-w)<3a.
+\]
+\emph{If $w\ge z+a$,} then $w>u$, and $w-u\le w-z\le b$.
+The nonedge $uw$ gives $w-u<a$. As $w-y\ge w-z\ge a$,
+the nonedge $yw$ gives
+\[
+ b<w-y=(w-u)+(u-z)+(z-y)<3a.\qedhere
+\]
+\end{proof}
+
+In particular, the argument allows ties and makes no assumption about
+where any other labels occur. If $G_n$ had a representation, the same
+endpoints would work for its four-clique. With $a>0$, the four clique
+labels in increasing order have three gaps of size at least $a$.
+Their span is at most $b$, contradicting Lemma~\ref{cycle}.
+
+The threshold in the theorem cannot be lowered to five. The outer
+vertices $u,w$ are then adjacent. With interval $[5,15]$ one can give
+$C_5$ the cyclic sequence $(1,9,17,5,13)$ and $K_4$ the labels
+$(33,38,43,48)$. The five cycle edges have differences $8$ or $12$,
+the diagonals have differences $4$ or $16$, and the cross differences
+are at least $16$.
+
+\section{Every deletion admits a common interval}
+It suffices by restriction to handle deletion of a single vertex.
+Different deletions may use different endpoints.
+
+\paragraph{Delete a cycle vertex.}
+Use $[1,3]$. Give the clique labels $1,2,3,4$. Starting just after
+the missing vertex, label the remaining cycle vertices $5+3d$ for
+$d=1,\ldots,n-1$ in cyclic order. Exactly consecutive positions on
+the resulting path are adjacent. The smallest cross difference is $4$.
+
+\paragraph{Delete a clique vertex.}
+The cycle labelling with interval $[3,5]$ from \cite[Theorem~5]{source}
+cannot accommodate the remaining triangle because $5<2\cdot3$.
+Use $[4,8]$ instead, with triangle labels $1,5,9$. For the cycle
+take the $n$ increasing labels $17+q_i$ given by
+\[
+ q_0=1,\qquad q_i=3i+2\quad (1\le i\le n-2),\qquad q_{n-1}=3n.
+\]
+Consecutive gaps are $4$ at both ends and $3$ elsewhere.
+Thus the edges between consecutive positions are precisely the two end
+pairs. All pairs two steps apart are edges, with differences $6$ or $7$.
+Pairs three or more steps apart differ by at least $9$. The edges of
+step two form an even-index path and an odd-index path. The two end
+pairs join their lower ends and their upper ends, forming one cycle
+for either parity of $n$. The smallest cross difference is $18-9=9$.
+
+For example, when $n=6$ the increasing positions before translation
+are $1,5,8,11,14,18$. Traversing positions $0,1,3,5,4,2$ gives
+the cycle. For general $n$, start at position zero, ascend the odd
+indices and descend the remaining even indices. This is the cyclic
+ordering used in the formal proof.
+
+\paragraph{Conclusion of the proof of Theorem~\ref{main}.}
+Both constructions restrict to every further deletion, even to the
+empty graph. The orders $n+4$ distinguish the obstructions.
+For any $k\ge0$, take $n=\max(6,k+1)$. Every induced subgraph of
+$G_n$ on at most $k$ vertices belongs to $\D$. If a finite forbidden
+family characterized $\D$, let $k$ bound the orders of its members,
+taking $k=0$ for the empty list. Every forbidden graph would itself lie
+outside $\D$, since it contains an induced copy of itself. Some such
+graph would have to occur in $G_n$, contradicting the bound.\hfill$\square$
+
+\paragraph{Relation to the product problem.}
+In a separate note~\cite{torus} we treated Cartesian products of two
+cycles, Problem~4 of~\cite{source}. That argument orders four neighbours
+of one vertex and uses their common neighbours at distance two. In
+$G_n$ every degree is at most three. Here the obstruction instead comes
+from incompatible bounds on a single interval across components.
+
+\section{The degree-one convention}\label{trees}
+Write $\T_{A,B}$ for the class witnessed by an unweighted tree whose
+degree-one vertices correspond bijectively to the vertices of the graph.
+Removing all these leaves at once must leave a path (the spine).
+Distinct vertices are adjacent exactly when the tree distance of
+their leaves lies in $[A,B]$, with $0\le A\le B$ integers.
+Let $\T$ be the union over those intervals. A single vertex counts as
+a path. We treat both choices concerning an empty spine.
+
+\begin{prop}\label{bridge}
+Under either choice, for every finite simple graph $G$,
+\begin{align*}
+ G\in\T_{a+2,b+2}&\iff |V(G)|\ne1\ \text{and}\ G\in\D_{a,b},\\
+ G\in\T&\iff |V(G)|\ne1\ \text{and}\ G\in\D.
+\end{align*}
+Consequently $K_1$ is the unique minimal nonmember of $\T$ up to
+isomorphism, and no family of forbidden induced subgraphs characterizes
+$\T$, even if infinite.
+\end{prop}
+\begin{proof}
+A one-vertex tree has no degree-one vertices and witnesses the empty
+graph. Allowing a null tree as well would add only this graph.
+Every larger tree has at least two leaves, by considering the ends of
+a longest path. Thus $K_1$ has no witness.
+
+For at least two vertices, take a difference labelling and translate its
+minimum to $1$. Make a path with a vertex at every position up to the
+maximum, including unoccupied positions. Attach one new leaf per graph
+vertex at its label. Both endpoints are occupied, and a one-vertex
+spine receives at least two leaves. Exactly the new vertices are leaves.
+Their pairwise distances are $2+|p(x)-p(y)|$.
+
+Conversely, with a nonempty spine every leaf is attached to it, since
+two adjacent leaves would exhaust a connected tree. Indexing attachment
+positions gives the same distance formula by uniqueness of paths.
+For $B\ge2$ take $[\max(0,A-2),B-2]$. For $B<2$ the graph is edgeless,
+realized by equal labels with $[1,1]$.
+
+If an empty spine is allowed, the only nonempty tree with all vertices
+of degree one is a single edge. Its leaves have distance $1$. For
+$[a+2,b+2]$ it gives two isolated vertices, realized in $[a,b]$ by
+labels $1,b+2$. For a general interval containing $1$ it gives $K_2$,
+realized by equal labels with $[0,0]$. This proves both equivalences.
+
+Every graph of order at least two contains a proper induced singleton.
+Two isolated vertices belong to $\T$ (take a two-leaf star and $[3,3]$).
+Thus the singleton is the only minimal nonmember, and $\T$ fails
+heredity. Induced avoidance of any family is hereditary.
+\end{proof}
+
+\section*{Verification and scope}
+The Lean 4 development uses Mathlib's simple graphs, induced embeddings,
+trees and graph distance. The declaration \texttt{Cat52.verified} proves
+\texttt{Cat52.Statement}, including the two answers, the explicit family,
+the five-cycle boundary and both conventions in Proposition~\ref{bridge}.
+The proof uses no external computational certificate. The following
+declarations locate the steps most sensitive to the definitions.
+\begin{center}
+\small
+\begin{tabular}{ll}
+\hline
+Claim & Declaration in the namespace \texttt{Cat52}\\
+\hline
+Lemma~\ref{cycle} & \texttt{cycle\_bound}\\
+Every proper vertex subset & \texttt{example\_minimal}\\
+Induced copies of bounded order & \texttt{bounded\_test}\\
+The last two questions & \texttt{infinitely\_many}, \texttt{no\_finite\_basis}\\
+Spine and distance equivalences & \texttt{shifted\_iff}, \texttt{literal\_iff}\\
+Degree-one interpretation & \texttt{literal\_minimal\_iff}, \texttt{literal\_no\_family}\\
+\hline
+\end{tabular}
+\end{center}
+
+\paragraph{Contributions and disclosure.}
+Bowen Zuo provided the ideas, decisions and methods and coordinated the
+research. Xiaojuan Luo oversaw the research direction. AI assisted with
+code, proof development, verification and manuscript preparation.
+The authors take responsibility for the article.%
+
+\begin{thebibliography}{1}
+\bibitem{source}
+C.~Antony, M.~Lafond, A.~Monti and B.~Sinaimeri,
+\emph{Pairwise compatibility graphs of unweighted caterpillars},
+\href{https://arxiv.org/abs/2610.14681v1}{arXiv:2610.14681v1} (2026).
+\bibitem{torus}
+B.~Zuo and X.~Luo, \emph{Toroidal grids are not pairwise compatibility
+graphs of unweighted caterpillars},
+\href{https://github.com/AlexZander-666/toroidal-grids-cat-pcg/blob/50c0104859ae4effc2f1becaa53f790b07110f54/paper/torus.tex}{archived source, commit \texttt{50c0104}} (2026).
+\end{thebibliography}
+\end{document}

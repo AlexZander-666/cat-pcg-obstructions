@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the article and name the version of the formal proof."
+title: "Minimal forbidden induced subgraphs for Cat-PCG"
+type: software
+version: "1.0.0"
+authors:
+  - family-names: "Zuo"
+    given-names: "Bowen"
+    affiliation: "East China University of Science and Technology"
+    email: "blackwhitez246@gmail.com"
+  - family-names: "Luo"
+    given-names: "Xiaojuan"
+    affiliation: "East China University of Science and Technology"
+    email: "luoxj@ecust.edu.cn"
+repository-code: "https://github.com/AlexZander-666/cat-pcg-obstructions"
+license: Apache-2.0
